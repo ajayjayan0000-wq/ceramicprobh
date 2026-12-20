@@ -1,3 +1,6 @@
+// '/' normally, '/REPO/' when published under a GitHub Pages sub-folder
+const BASE = import.meta.env.BASE_URL
+
 /**
  * Responsive image from /public/images using the generated WebP widths
  * (the largest one is the full-size image, so the heavy source JPEGs are
@@ -8,9 +11,9 @@ export default function Img({ image, alt = '', sizes = '100vw', priority = false
   // The single-file build (npm run build:single) embeds one copy of each
   // photo in the page as window.__CP_IMAGES; use it when present.
   const inline = typeof window !== 'undefined' ? window.__CP_IMAGES?.[image.name] : undefined
-  const srcSet = inline ? undefined : image.sizes.map((w) => `/images/${image.name}-${w}.webp ${w}w`).join(', ')
+  const srcSet = inline ? undefined : image.sizes.map((w) => `${BASE}images/${image.name}-${w}.webp ${w}w`).join(', ')
   // Mid-size fallback for the rare browser without srcset support
-  const fallback = inline || `/images/${image.name}-${image.sizes[Math.min(1, image.sizes.length - 1)]}.webp`
+  const fallback = inline || `${BASE}images/${image.name}-${image.sizes[Math.min(1, image.sizes.length - 1)]}.webp`
 
   return (
     <img

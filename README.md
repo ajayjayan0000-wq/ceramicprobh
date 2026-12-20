@@ -31,3 +31,9 @@ npm run build
 `npm run build` produces the finished site in `dist/` — upload that folder to any static host.
 Social and WhatsApp previews use absolute URLs on `https://ceramicpro-bahrain.com/` (see
 `index.html`), so they only work once the site is live on that domain.
+
+### GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`
+(one-time setup: repository Settings > Pages > Source: "GitHub Actions"). It passes the
+published address as `SITE_URL`, which sets the asset paths and share-preview URLs.
